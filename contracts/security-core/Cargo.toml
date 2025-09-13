@@ -1,0 +1,26 @@
+[package]
+name = "security-core"
+version = "0.1.0"
+edition = "2021"
+authors = ["Luckee DAO Team"]
+description = "安全核心合约"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+library = []
+
+[dependencies]
+cosmwasm-std = { workspace = true }
+cosmwasm-storage = { workspace = true }
+cosmwasm-schema = { workspace = true }
+cw-storage-plus = { workspace = true }
+cw2 = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+security-interface = { path = "../../interfaces/security-interface" }
+
+[dev-dependencies]
+cw-multi-test = { workspace = true }

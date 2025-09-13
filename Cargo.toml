@@ -1,0 +1,62 @@
+[workspace]
+members = [
+    "contracts/security-core",
+    "contracts/permission-manager",
+    "contracts/audit-system",
+    "contracts/emergency-control",
+    "interfaces/security-interface",
+    "tests/unit-tests",
+    "tests/integration-tests",
+    "tests/security-tests"
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Luckee DAO Team"]
+description = "Luckee DAO Security - 安全系统"
+license = "MIT"
+repository = "https://github.com/luckee-dao/luckee-security"
+
+[workspace.dependencies]
+# CosmWasm 核心依赖
+cosmwasm-std = "1.4"
+cosmwasm-storage = "1.4"
+cosmwasm-schema = "1.4"
+cw-storage-plus = "1.2"
+cw2 = "1.1"
+
+# 序列化依赖
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# 错误处理
+thiserror = "1.0"
+anyhow = "1.0"
+
+# 密码学依赖
+sha2 = "0.10"
+ed25519-dalek = "2.0"
+rand = "0.8"
+
+# 测试依赖
+cw-multi-test = "1.1"
+cosmwasm-std-testing = "1.4"
+
+# 开发依赖
+criterion = "0.5"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+opt-level = 0
+debug = true
+
+[profile.test]
+opt-level = 1
+debug = true
